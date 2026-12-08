@@ -1,0 +1,848 @@
+/*
+  ============================
+  CSS VARIABLES / COLOR PALETTE
+  ============================
+  These variables store reusable colors so the design stays consistent.
+  Use them across the file instead of repeating hard-coded color values.
+*/
+
+:root {
+  --navy: #1b2a4a;      /* Dark blue used for headers and headings */
+  --navy2: #2f497c;     /* Secondary blue for accents */
+  --gold: #d4a73a;      /* Gold color used for buttons and highlights */
+  --bg: #f5f7fb;        /* Light background for sections */
+  --ink: #1f2433;       /* Main text color */
+  --mute: #5c6478;      /* Secondary text color */
+  --line: #dde1ec;      /* Border and divider color */
+}
+/*
+  ============================
+  GLOBAL RESET / BASE STYLES
+  ============================
+  Reset spacing and set the default layout for the whole page.
+*/
+* {
+  box-sizing: border-box; /* width/height includes padding and border */
+}
+
+html, body {
+  width: 100%;                 /* Fill the full available width */
+  min-height: 100%;            /* Keep page height at least screen height */
+}
+
+body {
+  margin: 0;                   /* Remove default browser margin */
+  font-family: Arial, sans-serif; /* Set default readable font */
+  font-size: 18px;             /* Base text size */
+  line-height: 1.65;           /* Improve readability */
+  color: var(--ink);           /* Use the main text color */
+  background: #fff;            /* White page background */
+}
+
+img {
+  max-width: 100%;             /* Prevent images from overflowing containers */
+  display: block;              /* Remove extra inline spacing below images */
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+
+.form-status.success {
+  color: #17643a;
+}
+
+.form-status.error {
+  color: #a12828;
+}
+
+.contact-submit {
+  color: var(--navy);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.contact-submit:hover {
+  background: var(--navy2);
+  color: #fff;
+}
+
+.enroll-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.enroll-page main {
+  flex: 1;
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: inline-flex;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+
+.whatsapp-float img {
+  width: 100%;
+  height: 100%;
+}
+
+a {
+  color: var(--navy);          /* Default link color */
+  text-decoration: none;       /* Remove underline from links */
+}
+
+/*
+  Strong focus outline for keyboard users
+  This improves accessibility for tab navigation.
+*/
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--gold); /* Gold outline for focused element */
+  outline-offset: 2px;           /* Create space between border and outline */
+}
+
+/*
+  ============================
+  COMMON LAYOUT CLASSES
+  ============================
+  These classes help keep the site consistent across all pages.
+*/
+.wrap {
+  width: min(1100px, calc(100% - 32px)); /* Limit content width and keep margins */
+  margin: 0 auto;                        /* Center the content horizontally */
+}
+
+.narrow {
+  max-width: 700px; /* Keep long text blocks narrower for readability */
+}
+
+.block {
+  padding-top: 10px;    /* Top space inside section */
+  padding-bottom: 20px; /* Bottom space inside section */
+}
+
+/*
+  ============================
+  HEADER / NAVIGATION
+  ============================
+  Styling for the top navigation bar and site branding.
+*/
+.top {
+  background: var(--navy);               /* Dark navy header background */
+  color: #fff;                          /* White text inside the header */
+  display: flex;                        /* Use flexbox for horizontal layout */
+  align-items: center;                 /* Vertically align items */
+  justify-content: space-between;       /* Spread brand and nav apart */
+  gap: 20px;                           /* Space between brand and nav */
+  padding: 16px 5%;                    /* Top/bottom and side spacing */
+  border-bottom: 4px solid var(--gold); /* Gold line under the header */
+  flex-wrap: wrap;                     /* Allow wrapping on small screens */
+}
+
+.brand {
+  display: flex;            /* Arrange logo and text side by side */
+  align-items: center;      /* Align vertically */
+  gap: 12px;               /* Space between logo and text */
+  text-decoration: none;   /* Remove underlines */
+  color: #fff;             /* White text color */
+}
+
+.logo {
+  display: flex;            /* Center the logo inside its container */
+  align-items: center;      /* Vertical centering */
+  justify-content: center;   /* Horizontal centering */
+  width: 64px;              /* Fixed width */
+  height: 64px;             /* Fixed height */
+  flex-shrink: 0;            /* Prevent logo from shrinking */
+}
+
+.logo img {
+  width: 100%;              /* Occupy full logo box */
+  height: 100%;             /* Occupy full logo box */
+  object-fit: cover;        /* Crop to fit container without distortion */
+  border-radius: 50%;       /* Circular image */
+}
+
+.hf {
+  display: flex;            /* Stack heading and subheading vertically */
+  flex-direction: column;   /* Vertical stack */
+  justify-content: center;   /* Center content inside */
+  line-height: 1.2;         /* Compact heading spacing */
+}
+
+.hi {
+  font-size: clamp(1.4rem, 2vw, 2rem); /* Responsive font size */
+  font-weight: 700;                    /* Bold heading text */
+}
+
+.en {
+  font-size: 0.9rem;   /* Smaller location text */
+  opacity: 0.9;        /* Slight transparency */
+}
+
+nav {
+  display: flex;          /* Create a horizontal menu */
+  align-items: center;    /* Center menu items vertically */
+  justify-content: center; /* Keep nav centered */
+  flex-wrap: wrap;        /* Allow wrap if there are many links */
+  gap: 8px;               /* Space between nav items */
+}
+
+nav a {
+  color: #fff;              /* White nav text */
+  text-decoration: none;    /* No underline */
+  padding: 10px 12px;       /* Comfortable click area */
+  border-radius: 10px;     /* Rounded corners */
+  font-size: 0.9rem;        /* Slightly smaller font */
+}
+
+nav a:hover, nav a.on {
+  background: rgba(255, 255, 255, 0.12); /* Light overlay on active/hover */
+}
+
+nav .nav-btn {
+  background: var(--gold); /* Gold button fill */
+  color: var(--navy);     /* Dark text for contrast */
+  font-weight: 600;      /* Make button text bold */
+}
+
+nav .nav-btn:hover {
+  background: #f2b83a; /* Slightly darker gold on hover */
+}
+
+.home-notice {
+  overflow: hidden;
+  width: min(1100px, calc(100% - 32px));
+  margin: 16px auto 0;
+  padding: 12px 0;
+  border-left: 5px solid var(--gold);
+  border-radius: 6px;
+  background: #fff8e6;
+  color: var(--navy);
+}
+
+/* The repeated notice group lets the ticker wrap without a visible blank gap. */
+.notice-track,
+.notice-group {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+
+.notice-track {
+  animation: notice-scroll 36s linear infinite;
+}
+
+.home-notice:hover .notice-track,
+.home-notice:focus-within .notice-track {
+  animation-play-state: paused;
+}
+
+.notice-group {
+  flex: 0 0 auto;
+  gap: 40px;
+  padding-right: 40px;
+}
+
+.notice-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.notice-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  color: #a76b00;
+}
+
+@keyframes notice-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-notice a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-track {
+    animation: none;
+  }
+
+  .hero-slide {
+    animation: none;
+  }
+
+  .hero-slide:not(:first-child) {
+    display: none;
+  }
+
+  .notice-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .notice-group {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px 24px;
+    padding: 0 12px;
+  }
+
+  .notice-item {
+    white-space: normal;
+  }
+}
+
+/*
+  ============================
+  BUTTON STYLES
+  ============================
+  Buttons used in the main page and forms.
+*/
+.btn {
+  display: inline-block;        /* Makes button behave like an inline block */
+  background: var(--gold);       /* Gold background */
+  color: var(--navy);            /* Dark text */
+  font: 600 1rem "Mukta", sans-serif; /* Font settings */
+  padding: 10px 22px;           /* Adds space inside the button */
+  border: 0;                    /* Remove default border */
+  border-radius: 4px;           /* Rounded corners */
+  text-decoration: none;        /* Remove underline */
+  cursor: pointer;              /* Pointer cursor on hover */
+}
+
+.btn:hover {
+  background: #f2b83a; /* Darker gold on hover */
+}
+
+.btn.ghost {
+  background: #88ff00; /* Bright green secondary button */
+  color: #2e3329;      /* Dark text for readability */
+}
+
+/*
+  ============================
+  HERO SECTION
+  ============================
+  Large banner at the top of the homepage.
+*/
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e8edf5;
+  padding: 80px 0;
+}
+
+.hero-slides {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.hero-slides::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(245, 247, 251, 0.32), rgba(245, 247, 251, 0.14) 55%, rgba(245, 247, 251, 0.04));
+  content: "";
+}
+
+.hero-slide {
+  /* Each image gets one staggered segment of the shared 28-second carousel cycle. */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  opacity: 0;
+  animation: hero-crossfade 28s linear infinite;
+}
+
+.hero-slide:nth-child(2) {
+  animation-delay: -21s;
+}
+
+.hero-slide:nth-child(3) {
+  animation-delay: -14s;
+}
+
+.hero-slide:nth-child(4) {
+  animation-delay: -7s;
+}
+
+@keyframes hero-crossfade {
+  0%, 100% {
+    opacity: 0;
+  }
+  3%, 20% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid; /* Keep hero content above the background photo */
+  grid-template-columns: 1fr; /* Use the full hero width for the introduction */
+  align-items: center; /* Vertically align the hero text */
+}
+
+.hero-text {
+  max-width: 700px; /* Keep text easy to read over the photo */
+}
+
+.hero h1 {
+  margin: 0 0 0.8em;                    /* Space below heading */
+  font-size: clamp(2.8rem, 5vw, 5rem); /* Responsive large heading */
+  line-height: 1.1;                    /* Tighter heading spacing */
+  color: rgb(11, 3, 44);               /* Dark blue text */
+  text-align: left;                     /* Align text to left */
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.75);
+}
+
+.hero .lead {
+  margin: 0;                     /* Remove default margin */
+  font-size: 1.4rem;            /* Reading text size */
+  color: rgb(11, 3, 44);         /* Dark text color */
+  max-width: 650px;              /* Limit line width */
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+}
+
+.intro {
+  max-width: 900px; /* Keep the page introduction comfortably readable */
+  margin: 0 auto; /* Center the introduction on the page */
+  padding: 48px 16px 32px; /* Add space around the title and description */
+  text-align: center; /* Center the page title and its supporting text */
+}
+
+.founder-legacy {
+  padding: 64px 0;
+  background: var(--bg);
+}
+
+.founder-legacy__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.founder-legacy__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(27, 42, 74, 0.16);
+}
+
+.founder-legacy__eyebrow {
+  margin: 0 0 8px;
+  color: var(--navy2);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.founder-legacy__content h2 {
+  margin-bottom: 20px;
+  color: var(--navy);
+  text-align: left;
+}
+
+.founder-legacy blockquote {
+  margin: 0 0 20px;
+  padding: 4px 0 4px 20px;
+  border-left: 4px solid var(--gold);
+  color: var(--navy);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.founder-legacy__content > p:last-child {
+  margin: 0;
+  color: var(--mute);
+}
+
+/*
+  ============================
+  TYPOGRAPHY
+  ============================
+  Global styling for headings and text blocks.
+*/
+h1, h2, h3 {
+  margin-top: 0;                              /* Remove topology top spacing */
+  margin-bottom: 0.5em;                       /* Space below headings */
+  font-family: "Rozha One", system-ui, sans-serif; /* Decorative heading font */
+  font-weight: 400;                           /* Normal heading weight */
+  line-height: 1.25;                          /* Improve heading readability */
+  color: var(--navy);                          /* Dark blue heading color */
+}
+
+h1 {
+  font-size: 2.5em; /* Large page heading */
+}
+
+h2 {
+  font-size: 1.7rem; /* Secondary heading size */
+  text-align: center; /* Center all section and page subheadings */
+  color: #0000ff; /* Set all h2 headings to blue */
+}
+
+h3 {
+  font-size: 1.25rem; /* Card heading size */
+}
+
+/*
+  ============================
+  PAGE HEADERS
+  ============================
+  Used on subpages like About, Courses, etc.
+*/
+.pagehead {
+  background: var(--bg);             /* Light grey section background */
+  padding: 36px 0 28px;             /* Top and bottom inner spacing */
+  border-bottom: 2px solid var(--line); /* Light divider line */
+}
+
+.pagehead p {
+  margin: 0;                /* Remove default margin */
+  color: var(--mute);        /* Muted grey text */
+}
+
+.pagehead h1 {
+  margin-bottom: 0.2em; /* Small space below page heading */
+}
+
+/*
+  ============================
+  GRID LAYOUTS
+  ============================
+  Reusable grid systems for cards and section content.
+*/
+.grid, .grid2, .grid3 {
+  display: grid; /* Use CSS grid */
+  gap: 20px;     /* Space between grid items */
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive columns */
+}
+
+.grid2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive two-column cards */
+  margin-bottom: 24px; /* Space below the grid */
+}
+
+.grid3 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Responsive three-card layout */
+}
+
+/*
+  ============================
+  CARD STYLES
+  ============================
+  Common card component used across pages.
+*/
+.card {
+  display: grid;                 /* Keep content stacked neatly */
+  background: #fff;              /* White card background */
+  border: 1px solid var(--line); /* Light border */
+  border-top: 4px solid var(--gold); /* Gold top accent */
+  border-radius: 6px;            /* Rounded corners */
+  padding: 22px;                 /* Inner spacing */
+  width: 100%;                   /* Full width of grid cell */
+}
+
+.card p {
+  margin: 0 0 0.6em;  /* Space below paragraph */
+  color: var(--mute);  /* Grey text */
+}
+
+.card small {
+  color: var(--navy2); /* Slightly blue-gray text */
+}
+
+/*
+  ============================
+  CHIPS / TAGS
+  ============================
+  Small pill-style labels for subjects and skills.
+*/
+.chips {
+  list-style: none;       /* Remove default bullet points */
+  padding: 0;             /* Remove default padding */
+  margin: 0 0 36px;       /* Spacing below the list */
+  display: flex;          /* Layout pills side by side */
+  flex-wrap: wrap;        /* Wrap to next line when needed */
+  gap: 10px;              /* Space between chips */
+}
+
+.chips li {
+  background: var(--bg);           /* Light pill background */
+  border: 1px solid var(--line);   /* Light border */
+  padding: 6px 16px;              /* Inner spacing */
+  border-radius: 30px;            /* Round pills */
+  color: var(--navy);              /* Dark text */
+}
+
+/*
+  ============================
+  HIGHLIGHT BAND
+  ============================
+  Callout section used for announcements and admissions.
+*/
+.band {
+  background: var(--bg); /* Light background */
+  padding: 48px 0;       /* Space above and below */
+  text-align: center;    /* Center the text */
+}
+
+/*
+  ============================
+  GALLERY STYLES
+  ============================
+  Image grid and caption layout for gallery pages.
+*/
+.gal {
+  display: grid; /* Use CSS grid */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 22px;
+  margin-bottom: 20px;
+}
+
+.gallery-intro {
+  margin: 0 0 24px;
+  color: var(--mute);
+  text-align: center;
+}
+
+.gallery-category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.gallery-category-nav a {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.gallery-category-nav a:hover {
+  border-color: var(--gold);
+  background: #fff8e6;
+}
+
+.gallery-category {
+  margin: 0 0 48px;
+  scroll-margin-top: 24px;
+}
+
+.gallery-category:last-child {
+  margin-bottom: 0;
+}
+
+.gallery-category h2 {
+  margin-bottom: 20px;
+}
+
+.gallery-empty {
+  margin: 0;
+  padding: 28px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--mute);
+  text-align: center;
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(27, 42, 74, 0.14);
+}
+
+.gallery-card--wide {
+  /* Feature cards occupy two grid tracks on wider screens. */
+  grid-column: span 2;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  flex: none;
+  transition: transform 350ms ease;
+}
+
+.gallery-card--wide img {
+  aspect-ratio: 2 / 1;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-card figcaption {
+  padding: 10px 14px;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.note {
+  color: var(--mute); /* Grey note text */
+  font-size: 0.9rem; /* Smaller text */
+  margin-top: 18px;  /* Space above note */
+}
+
+/*
+  ============================
+  FORM STYLES
+  ============================
+  Form labels, inputs, dropdowns, and textareas.
+*/
+form label {
+  display: block;            /* Make label fill the row */
+  margin-bottom: 14px;       /* Space below each label */
+  font-weight: 600;          /* Slightly bold labels */
+  color: var(--navy);        /* Dark text */
+}
+
+input, select, textarea {
+  display: block;          /* Inputs take full row */
+  width: 100%;             /* Fill available space */
+  margin-top: 4px;         /* Small gap between label and input */
+  padding: 9px 10px;       /* Comfortable inner space */
+  font: inherit;           /* Inherit font from page */
+  border: 1px solid #b9c0d3; /* Soft grey border */
+  border-radius: 4px;      /* Rounded corners */
+  background: #fff;        /* White field background */
+}
+
+/*
+  ============================
+  FOOTER
+  ============================
+  Bottom section with college information and social links.
+*/
+footer {
+  background: var(--navy); /* Dark footer background */
+  color: #c9d1e6;         /* Light grey text */
+  padding: 32px 0;        /* Top/Bottom padding */
+  font-size: 0.95rem;     /* Slightly smaller footer text */
+}
+
+footer .wrap {
+  display: flex;             /* Footer contents in a row */
+  align-items: center;       /* Center vertically */
+  justify-content: space-between; /* Spread content apart */
+  flex-wrap: wrap;           /* Wrap on small screens */
+  gap: 16px;                 /* Space between groups */
+}
+
+footer p {
+  margin: 0; /* Remove the default paragraph margin */
+}
+
+footer a {
+  color: #fff; /* White links */
+}
+
+footer img {
+  width: 24px;       /* Icon width */
+  height: 24px;      /* Icon height */
+  margin-right: 6px; /* Space between icons */
+}
+
+/*
+  ============================
+  MOBILE RESPONSIVE STYLES
+  ============================
+  Adjust layout for smaller screens below 768px.
+*/
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem; /* Reduce h1 size on mobile */
+  }
+
+  .hero {
+    padding: 60px 0; /* Less hero padding on mobile */
+    min-height: 360px; /* Keep the background photo visible on mobile */
+  }
+
+  .hero h1 {
+    font-size: 2.5rem; /* Smaller hero heading */
+  }
+
+  .founder-legacy {
+    padding: 44px 0;
+  }
+
+  .founder-legacy__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  body {
+    font-size: 17px; /* Slightly smaller base font */
+  }
+
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    width: 54px;
+    height: 54px;
+  }
+
+  @media (max-width: 560px) {
+    .gallery-card--wide {
+      grid-column: auto;
+    }
+
+    .gallery-card--wide img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .home-notice {
+    margin-top: 12px;
+    padding: 10px 0;
+  }
+
+}
